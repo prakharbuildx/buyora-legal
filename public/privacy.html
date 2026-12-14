@@ -44,6 +44,7 @@
 <tr><td>Notification token, phone platform (Android), last time the app connected</td><td>To send push notifications about your orders through Firebase Cloud Messaging.</td></tr>
 <tr><td>In-app notifications (title, message, related order, read or not)</td><td>To keep a list of order updates you can look back at.</td></tr>
 <tr><td>Records of changes to your account (for example, approval or status changes), who made them and when</td><td>For security, to resolve disputes, and to keep a record of staff actions.</td></tr>
+<tr><td>Crash and diagnostic data from the Android apps: what went wrong and where in the app's code, the app's name and version, the phone model, Android version, free memory and storage at the time, and a random ID for the app install. If you are signed in, your account ID (a random code, not your name, phone number or email)</td><td>To find and fix crashes and errors in the Buyora apps, through Firebase Crashlytics. Crash reports never include your name, phone number, email address, delivery addresses or what you ordered. The Buyora web app (in a browser) sends no crash reports.</td></tr>
 </table></div>
 
 <h3>Customers (Buyora app)</h3>
@@ -80,7 +81,7 @@
 <ul>
   <li>Card, bank or wallet details, or UPI PINs. Cash on Delivery is paid to the rider. If you choose UPI prepayment, you pay Buyora's merchant UPI ID from your own UPI app; the Buyora app never sees or stores your card or bank details or UPI PIN. We receive only the payment details our merchant UPI app shows (described above).</li>
   <li>Contacts, photos (other than images a vendor chooses to upload), microphone or camera recordings.</li>
-  <li>Advertising IDs. We use no advertising, analytics or crash-tracking tools, and these web pages use no cookies or trackers.</li>
+  <li>Advertising IDs. We use no advertising or analytics tools. The only diagnostic tool is crash reporting in the Android apps (described above), which does not track you across apps or websites. These web pages use no cookies or trackers.</li>
 </ul>
 
 <h2>3. Who can see your data</h2>
@@ -99,7 +100,7 @@
 <div class="table-wrap"><table>
 <tr><th>Provider</th><th>What it does</th><th>Data involved</th></tr>
 <tr><td>Supabase</td><td>Database, sign-in, file storage and live updates. Our database is hosted in the Mumbai (ap-south-1) region, India.</td><td>All account, address, order and delivery data described above.</td></tr>
-<tr><td>Google Firebase</td><td>Push notifications (Firebase Cloud Messaging) and hosting of these web pages and the admin panel.</td><td>Notification tokens and notification content; basic web request data (such as IP address) when you open these pages.</td></tr>
+<tr><td>Google Firebase</td><td>Push notifications (Firebase Cloud Messaging), crash reports from the Android apps (Firebase Crashlytics), and hosting of these web pages and the admin panel.</td><td>Notification tokens and notification content; crash and diagnostic data (described above) with your account ID if you are signed in; basic web request data (such as IP address) when you open these pages.</td></tr>
 <tr><td>Ola Maps</td><td>Maps, address search and turning a map pin into an address in the customer app.</td><td>The search text you type and map locations you look up or pin.</td></tr>
 <tr><td>OpenStreetMap</td><td>Map images in the Buyora Rider app and the admin panel.</td><td>The map area being viewed and your IP address, as with any website.</td></tr>
 <tr><td>UPI payments (Buyora's bank and merchant UPI app)</td><td>Receives UPI prepayments to Buyora's merchant UPI ID and shows them to Buyora so we can confirm them; used to send UPI refunds. Your own UPI app and bank handle your side of the payment under their own terms.</td><td>Payment amount, time, payer name and UPI ID/handle.</td></tr>
@@ -112,6 +113,7 @@
   <li><strong>Account, addresses, cart, favourites, notification tokens:</strong> while your account is active. When you delete your account, we delete them within 30 days (see <a href="delete-account.html">Delete your account</a>).</li>
   <li><strong>Orders and their payment records:</strong> for as long as Indian tax and accounting laws require us to keep business records, and to deal with disputes or legal claims. After an account is deleted, we keep these records with your name, email, phone number and saved addresses removed wherever the law allows.</li>
   <li><strong>Delivery location:</strong> the latest position for each delivery, kept with that order's records.</li>
+  <li><strong>Crash and diagnostic reports:</strong> kept by Firebase Crashlytics for up to 90 days, then deleted automatically.</li>
   <li><strong>Support conversations:</strong> only as long as needed to resolve the issue.</li>
   <li><strong>Backups:</strong> deleted data can remain in encrypted database backups for a limited time until those backups are replaced.</li>
 </ul>
